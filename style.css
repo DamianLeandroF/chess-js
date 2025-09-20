@@ -1,0 +1,86 @@
+/* Tablero general */
+table.chessboard {
+  border-collapse: collapse;
+  margin: 20px auto;
+}
+
+/* Celdas */
+td.dropzone {
+  width: 60px;
+  height: 60px;
+  text-align: center;
+  vertical-align: middle;
+  position: relative;
+  transition: background 0.3s, outline 0.3s;
+}
+
+/* Colores de las casillas */
+td.white {
+  background-color: #f0d9b5;
+}
+td.black {
+  background-color: #b58863;
+}
+
+/* Coordenadas (letras y números alrededor) */
+td.coord {
+  width: 20px;
+  height: 20px;
+  text-align: center;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+}
+
+/* Piezas */
+.piece {
+  width: 50px;
+  height: 50px;
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.2s;
+}
+
+/* Mientras arrastras */
+.piece.dragging {
+  opacity: 0.6;
+  transform: scale(1.1);
+  cursor: grabbing;
+}
+
+/* Celda legal para mover */
+td.legal {
+  outline: 3px solid yellow;
+  box-sizing: border-box;
+}
+
+/* Celda de origen */
+td.origin {
+  outline: 3px solid blue;
+  box-sizing: border-box;
+}
+
+/* Animación de captura (suavizada desde JS) */
+.piece.captured {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* Turno y mensajes */
+#turn {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+/* Opcional: hover sobre celdas legales */
+td.legal:hover {
+  background-color: #ffee58;
+}
+
+/* Opcional: efecto hover sobre piezas */
+.piece:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}
